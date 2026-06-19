@@ -1,0 +1,304 @@
+@charset "utf-8";
+/* CSS Document */
+body header {
+    background: linear-gradient(-45deg, #007bff, #ffffff, #0056b3, #e6f2ff);
+    background-size: 400% 400%;
+    animation: degradadoAnimado 10s ease infinite;
+    text-align: center;
+    color: #111111;
+    font-size: 24px;
+    padding: 20px 0;
+}
+
+@keyframes degradadoAnimado {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+/*Menu de Navegacion*/
+.navbar{
+	display: flex; justify-content: space-between;
+	align-items: center; background-color: #393838;
+	padding: 1rem 2rem; color:#F3F1F1;
+}
+.nav-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-list li a {
+    color: #F5F4F4;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.nav-list li a:hover {
+    color: #FFD700;
+    transform: scale(1.15);
+}
+/*ocultar la barra del menu*/
+.menu-bar{
+	display: none; flex-direction: column;
+	cursor: pointer; background: transparent;
+	border: none;
+}
+.bar{
+	width: 25px;
+	height: 3px;
+	background-color: white;
+	margin: 4px 0px;
+}
+@media (max-width:768px){
+	.menu-bar{display: flex; }
+		
+	.nav-list{
+		display: none;
+		flex-direction: column;
+		width: 100%;
+		position: absolute;
+		top: 60px;
+		left: 0;
+		background-color: #333232;
+		text-align: center;
+		z-index: 999;
+	}
+	.nav-list.active {display: flex !important}
+	.nav-list li{padding: 1rem 0;}
+	
+}
+
+/* --- Estilos Generales y Fondo Blanco --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff; /* Fondo blanco */
+    color: #333333; /* Texto gris oscuro para buena lectura */
+    line-height: 1.6;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Encabezado / Hero --- */
+.header {
+    background-color: #f8f9fa; /* Un gris muy claro para contrastar sutilmente */
+    padding: 60px 0;
+    text-align: center;
+    border-bottom: 2px solid #eeeeee;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 1.1rem;
+    color: #666666;
+}
+
+/* --- Secciones de Historia --- */
+.seccion {
+    padding: 40px 0;
+}
+
+.bloque-historia {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+/* Invierte el orden de la imagen y el texto en pantallas grandes */
+.bloque-historia.inverso {
+    flex-direction: row-reverse;
+}
+
+.texto {
+    flex: 1;
+}
+
+.texto h2 {
+    font-size: 1.8rem;
+    color: #0056b3; /* Puedes cambiar este azul por el color de tu colegio */
+    margin-bottom: 15px;
+}
+
+.texto p {
+    font-size: 1rem;
+    text-align: justify;
+}
+
+.imagen {
+    flex: 1;
+}
+
+.imagen img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px; /* Bordes ligeramente redondeados */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    object-fit: cover;
+}
+
+/* --- Pie de Página --- */
+.footer {
+    text-align: center;
+    padding: 30px 0;
+    background-color: #f8f9fa;
+    border-top: 1px solid #eeeeee;
+    font-size: 0.9rem;
+    color: #777777;
+    margin-top: 40px;
+}
+
+/* --- Adaptabilidad para Celulares --- */
+@media (max-width: 768px) {
+    .bloque-historia, 
+    .bloque-historia.inverso {
+        flex-direction: column; /* Se pone uno abajo del otro en pantallas chicas */
+        gap: 20px;
+    }
+    
+    .header h1 {
+        font-size: 2rem;
+    }
+}
+
+/*Pie de pagina*/
+.main-footer{
+	background: #353535;color:white; text-align: center;
+	padding: 20px; margin-top: 20px;
+}
+
+body {
+    /* 1. Imagen de fondo (Reemplaza con el nombre exacto de tu archivo de logo) */
+    background-image: url("logo/logoipfm2026.png"); 
+    
+    /* 2. Evita que la imagen se repita como mosaico */
+    background-repeat: no-repeat;
+    
+    /* 3. Centra el logo perfectamente en la pantalla */
+    background-position: center center;
+    
+    /* 4. Hace que el fondo se quede fijo al hacer scroll (efecto marca de agua) */
+    background-attachment: fixed;
+    
+    /* 5. Controla el tamaño (puedes usar un tamaño fijo como 500px o 'contain') */
+    background-size: 600px auto;
+    
+    /* 6. Opacidad y suavizado usando una capa de color de fondo combinada */
+    background-color: rgba(255, 255, 255, 0.92); 
+    background-blend-mode: overlay;
+}
+/* Contenedor Principal */
+.contenedor-redes {
+  text-align: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.contenedor-redes h3 {
+  color: #555;
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.contenedor-redes p {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Fila de Iconos */
+.iconos-redes {
+  display: flex;
+  justify-content: center;
+  gap: 15px; /* Espacio entre iconos */
+}
+
+/* Estilo Base para cada Icono */
+.icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  border-radius: 12px; /* Esquinas redondeadas suaves */
+  color: white;
+  font-size: 26px;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto al pasar el mouse */
+.icono:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Colores de Marca Oficiales */
+.facebook { background-color: #3b5998; }
+.instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.whatsapp { background-color: #25d366; }
+.twitter { background-color: #1da1f2; }
+.linkedin { background-color: #0077b5; }
+
+/* Menú desplegable */
+
+.nav-list li {
+    position: relative;
+    list-style: none;
+}
+
+.nav-list li a {
+    text-decoration: none;
+    padding: 15px 20px;
+    display: block;
+    color: white;
+}
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #222;
+    min-width: 220px;
+    padding: 0;
+    margin: 0;
+    z-index: 1000;
+}
+
+.submenu li {
+    width: 100%;
+}
+
+.submenu li a {
+    padding: 12px 15px;
+    color: white;
+}
+
+.submenu li a:hover {
+    background: #f0b429;
+    color: black;
+}
+
+.dropdown:hover .submenu {
+    display: block;
+}

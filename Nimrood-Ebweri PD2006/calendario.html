@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendario Académico</title>
+  <style>
+    /* Estilos del Calendario */
+    .calendario-contenedor {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .calendario-contenedor h2 {
+      color: #1a252f;
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .subtitulo {
+      text-align: center;
+      color: #627d98;
+      margin-bottom: 30px;
+    }
+
+    .mes-bloque {
+      margin-bottom: 25px;
+    }
+
+    .mes-bloque h3 {
+      color: #0066cc;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 5px;
+      margin-bottom: 15px;
+    }
+
+    .lista-eventos {
+      list-style: none;
+      padding: 0;
+    }
+
+    .lista-eventos li {
+      padding: 12px 10px;
+      border-bottom: 1px dashed #e2e8f0;
+      display: flex;
+      align-items: center;
+      font-size: 0.95rem;
+      color: #334e68;
+    }
+
+    .fecha-dia {
+      background-color: #243b53;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      margin-right: 15px;
+      min-width: 65px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calendario-contenedor">
+    <h2>Calendario Académico 2026</h2>
+    <p class="subtitulo">Fechas importantes y actividades del instituto</p>
+
+    <div class="mes-bloque">
+      <h3>Junio 2026</h3>
+      <ul class="lista-eventos">
+        <li><span class="fecha-dia">01 Jun</span> Reunión General para Padres de Familia</li>
+        <li><span class="fecha-dia">15 Jun</span> Inauguración del Torneo de Fútbol Intercolegial</li>
+        <li><span class="fecha-dia">22 Jun</span> Inicio de Evaluaciones del Segundo Parcial</li>
+      </ul>
+    </div>
+
+    <div class="mes-bloque">
+      <h3>Agosto 2026</h3>
+      <ul class="lista-eventos">
+        <li><span class="fecha-dia">07 Ago</span> Entrega de Proyectos del Área Técnica</li>
+        <li><span class="fecha-dia">14 Ago</span> Cierre del Segundo Semestre Académico</li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,425 @@
+@charset "utf-8";
+/* CSS Document */
+body header {
+    background: linear-gradient(-45deg, #007bff, #ffffff, #0056b3, #e6f2ff);
+    background-size: 400% 400%;
+    animation: degradadoAnimado 10s ease infinite;
+    text-align: center;
+    color: #111111;
+    font-size: 24px;
+    padding: 20px 0;
+}
+
+
+
+@keyframes degradadoAnimado {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+/*Menu de Navegacion*/
+.navbar{
+	display: flex; justify-content: space-between;
+	align-items: center; background-color: #393838;
+	padding: 1rem 2rem; color:#F3F1F1;
+}
+.nav-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-list li a {
+    color: #F5F4F4;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.nav-list li a:hover {
+    color: #FFD700;
+    transform: scale(1.15);
+}
+/*ocultar la barra del menu*/
+.menu-bar{
+	display: none; flex-direction: column;
+	cursor: pointer; background: transparent;
+	border: none;
+}
+.bar{
+	width: 25px;
+	height: 3px;
+	background-color: white;
+	margin: 4px 0px;
+}
+@media (max-width:768px){
+	.menu-bar{display: flex; }
+		
+	.nav-list{
+		display: none;
+		flex-direction: column;
+		width: 100%;
+		position: absolute;
+		top: 60px;
+		left: 0;
+		background-color: #333232;
+		text-align: center;
+		z-index: 999;
+	}
+	.nav-list.active {display: flex !important}
+	.nav-list li{padding: 1rem 0;}
+	
+}
+
+
+/*estilo al contenedor de texto*/
+.contenedor-texto{
+	display: flex;
+	justify-content: center;
+	padding: 20px;
+}
+.columna-parrafo{
+	flex: 1;
+	max-width: 600px;
+	background-color: #ffffff;
+	padding: 30px;
+	border-left: 5px solid #1E66D4;
+	box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+	line-height: 1.8;		
+}
+
+/*estilo del boton del texto*/
+.boton-columna{
+	display: inline-block;
+	margin-top: 20px;
+	padding: 10px 25px;
+	background-color: #1A84F3;
+	border-radius: 4px;
+	font-weight: bold;
+	transition: background-color 0.3s ease;
+}
+.boton-columna:hover{
+	background-color: #3EA4BD;
+}
+
+
+/* --- Estilos para la Sección de Estudiantes --- */
+.seccion-estudiantes {
+    padding: 50px 20px;
+    background-color: #f8fafc;
+    box-sizing: border-box;
+}
+
+.contenedor-estudiantes {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.titulo-seccion {
+    font-size: 2rem;
+    color: #2b2e33; /* El color de tu barra de navegación */
+    margin-bottom: 10px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 8px;
+}
+
+.titulo-seccion::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    width: 50%;
+    height: 3px;
+    background-color: #63c7eb; /* El celeste de tu encabezado */
+}
+
+.subtitulo-seccion {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Diseño de la Cuadrícula Flex/Grid */
+.cuadrícula-recursos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.tarjeta-recurso {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 30px 20px;
+    width: 250px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta-recurso:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.icono-tarjeta {
+    font-size: 2.5rem;
+    color: #63c7eb; /* Detalle celeste en el icono */
+    margin-bottom: 15px;
+}
+
+.tarjeta-recurso h3 {
+    font-size: 1.2rem;
+    color: #2b2e33;
+    margin-bottom: 12px;
+}
+
+.tarjeta-recurso p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    flex-grow: 1; /* Empuja el botón hacia abajo para que queden alineados */
+}
+
+/* Botón estilo barra de navegación */
+.btn-recurso {
+    background-color: #2b2e33;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    width: 100%;
+    box-sizing: border-box;
+    transition: background-color 0.3s;
+}
+
+.btn-recurso:hover {
+    background-color: #1a1c1f;
+}
+
+/* Ajuste para móviles */
+@media (max-width: 600px) {
+    .tarjeta-recurso {
+        width: 100%;
+    }
+}
+
+/* Ajuste de posición para los botones de navegación internos */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.next {
+    right: 0;
+}
+
+.prev {
+    left: 0;
+}
+/*Pie de pagina*/
+.main-footer{
+	background: #353535;color:white; text-align: center;
+	padding: 20px; margin-top: 20px;
+}
+
+body {
+    /* 1. Imagen de fondo (Reemplaza con el nombre exacto de tu archivo de logo) */
+    background-image: url("logo/logoipfm2026.png"); 
+    
+    /* 2. Evita que la imagen se repita como mosaico */
+    background-repeat: no-repeat;
+    
+    /* 3. Centra el logo perfectamente en la pantalla */
+    background-position: center center;
+    
+    /* 4. Hace que el fondo se quede fijo al hacer scroll (efecto marca de agua) */
+    background-attachment: fixed;
+    
+    /* 5. Controla el tamaño (puedes usar un tamaño fijo como 500px o 'contain') */
+    background-size: 600px auto;
+    
+    /* 6. Opacidad y suavizado usando una capa de color de fondo combinada */
+    background-color: rgba(255, 255, 255, 0.92); 
+    background-blend-mode: overlay;
+}
+/* Contenedor Principal */
+.contenedor-redes {
+  text-align: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.contenedor-redes h3 {
+  color: #555;
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.contenedor-redes p {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Fila de Iconos */
+.iconos-redes {
+  display: flex;
+  justify-content: center;
+  gap: 15px; /* Espacio entre iconos */
+}
+
+/* Estilo Base para cada Icono */
+.icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  border-radius: 12px; /* Esquinas redondeadas suaves */
+  color: white;
+  font-size: 26px;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto al pasar el mouse */
+.icono:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Colores de Marca Oficiales */
+.facebook { background-color: #3b5998; }
+.instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.whatsapp { background-color: #25d366; }
+.twitter { background-color: #1da1f2; }
+.linkedin { background-color: #0077b5; }
+
+/* Menú desplegable */
+
+.nav-list li {
+    position: relative;
+    list-style: none;
+}
+
+.nav-list li a {
+    text-decoration: none;
+    padding: 15px 20px;
+    display: block;
+    color: white;
+}
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #222;
+    min-width: 220px;
+    padding: 0;
+    margin: 0;
+    z-index: 1000;
+}
+
+.submenu li {
+    width: 100%;
+}
+
+.submenu li a {
+    padding: 12px 15px;
+    color: white;
+}
+
+.submenu li a:hover {
+    background: #f0b429;
+    color: black;
+}
+
+.dropdown:hover .submenu {
+    display: block;
+}
+
+
+/* Contenedor general de la barra justo abajo del menú */
+.barra-avisos-estudiante {
+  width: 100%;
+  background-color: #f0f4f8; /* Gris azulado muy suave y limpio */
+  border-bottom: 2px solid #d9e2ec;
+  padding: 12px 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Alineación interna centrada con el contenido */
+.avisos-contenido {
+  max-width: 1200px; /* Se alinea con el ancho de tus tarjetas de abajo */
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap; /* Hace que se adapte perfectamente a teléfonos móviles */
+}
+
+/* Etiqueta llamativa "Aviso Importante" */
+.etiqueta-estudiante {
+  background-color: #243b53; /* Azul oscuro que combina con tus botones */
+  color: #ffffff;
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 4px;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+/* Texto del anuncio estudiantil */
+.texto-aviso {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #334e68; /* Tono de texto legible y suave */
+  flex: 1; /* Distribuye el espacio para ocupar el centro */
+  min-width: 260px;
+}
+
+.icono-alerta {
+  margin-right: 4px;
+}
+
+/* Enlace directo a la sección correspondiente */
+.enlace-aviso {
+  color: #627d98; /* Azul intermedio para el link */
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.enlace-aviso:hover {
+  color: #243b53; /* Se oscurece al pasar el mouse */
+  text-decoration: underline;
+}

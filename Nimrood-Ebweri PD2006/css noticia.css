@@ -1,0 +1,469 @@
+@charset "utf-8";
+/* CSS Document */
+body header {
+    background: linear-gradient(-45deg, #007bff, #ffffff, #0056b3, #e6f2ff);
+    background-size: 400% 400%;
+    animation: degradadoAnimado 10s ease infinite;
+    text-align: center;
+    color: #111111;
+    font-size: 24px;
+    padding: 20px 0;
+}
+
+
+
+@keyframes degradadoAnimado {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+/*Menu de Navegacion*/
+.navbar{
+	display: flex; justify-content: space-between;
+	align-items: center; background-color: #393838;
+	padding: 1rem 2rem; color:#F3F1F1;
+}
+.nav-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-list li a {
+    color: #F5F4F4;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.nav-list li a:hover {
+    color: #FFD700;
+    transform: scale(1.15);
+}
+/*ocultar la barra del menu*/
+.menu-bar{
+	display: none; flex-direction: column;
+	cursor: pointer; background: transparent;
+	border: none;
+}
+.bar{
+	width: 25px;
+	height: 3px;
+	background-color: white;
+	margin: 4px 0px;
+}
+@media (max-width:768px){
+	.menu-bar{display: flex; }
+		
+	.nav-list{
+		display: none;
+		flex-direction: column;
+		width: 100%;
+		position: absolute;
+		top: 60px;
+		left: 0;
+		background-color: #333232;
+		text-align: center;
+		z-index: 999;
+	}
+	.nav-list.active {display: flex !important}
+	.nav-list li{padding: 1rem 0;}
+	
+}
+
+
+/*estilo al contenedor de texto*/
+.contenedor-texto{
+	display: flex;
+	justify-content: center;
+	padding: 20px;
+}
+.columna-parrafo{
+	flex: 1;
+	max-width: 600px;
+	background-color: #ffffff;
+	padding: 30px;
+	border-left: 5px solid #1E66D4;
+	box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+	line-height: 1.8;		
+}
+
+/*estilo del boton del texto*/
+.boton-columna{
+	display: inline-block;
+	margin-top: 20px;
+	padding: 10px 25px;
+	background-color: #1A84F3;
+	border-radius: 4px;
+	font-weight: bold;
+	transition: background-color 0.3s ease;
+}
+.boton-columna:hover{
+	background-color: #3EA4BD;
+}
+
+/* ==========================================================================
+   ESTILOS PARA EL APARTADO DE NOTICIAS (MURAL)
+   ========================================================================== */
+
+/* Contenedor principal del fondo */
+.seccion-noticias {
+    padding: 60px 20px;
+    background-color: #f4f6f9; /* Cambia el fondo blanco aburrido por un gris claro suave */
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.contenedor-noticias {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Encabezados y títulos */
+.titulo-noticias {
+    font-family: 'Times New Roman', Times, serif; /* Mismo estilo clásico de tu título principal */
+    font-size: 2.2rem;
+    color: #2b2e33; 
+    margin-bottom: 8px;
+    border-bottom: 3px solid #63c7eb; /* Línea decorativa celeste */
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.subtitulo-noticias {
+    color: #555555;
+    font-size: 1rem;
+    margin-bottom: 45px;
+    line-height: 1.6;
+}
+
+/* Cuadrícula de las noticias (Flexbox) */
+.mural-noticias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px; /* Separación uniforme entre las tarjetas */
+    justify-content: flex-start; /* Alinea los elementos al inicio */
+}
+
+/* La tarjeta individual de cada noticia */
+.tarjeta-noticia {
+    background-color: #ffffff; /* Fondo blanco para contrastar con el fondo gris */
+    border: 1px solid #e2e8f0;
+    border-radius: 12px; /* Esquinas redondeadas */
+    overflow: hidden; /* Obliga a la imagen de adentro a respetar las esquinas redondeadas */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Sombra sutil para dar volumen */
+    flex: 1;
+    min-width: 310px; /* Evita que las tarjetas colapsen horizontalmente */
+    max-width: 370px; /* Mantiene un ancho elegante en pantallas grandes */
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Animación cuando pasas el puntero del mouse */
+.tarjeta-noticia:hover {
+    transform: translateY(-8px); /* Eleva la tarjeta ligeramente */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12); /* Intensifica la sombra */
+}
+
+/* Contenedor e imagen de la noticia */
+.contenedor-img-noticia {
+    width: 100%;
+    height: 210px;
+    background-color: #e5e7eb; /* Fondo gris de respaldo si la imagen se rompe */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.imagen-noticia {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ajusta la foto automáticamente para que no se deforme ni se aplaste */
+    display: block;
+}
+
+/* Área del texto interno */
+.cuerpo-noticia {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Distribuye el espacio para que los botones de abajo queden parejos */
+}
+
+.fecha-noticia {
+    font-size: 0.85rem;
+    color: #888888;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.cuerpo-noticia h3 {
+    font-size: 1.3rem;
+    color: #2b2e33;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.cuerpo-noticia p {
+    font-size: 0.95rem;
+    color: #555555;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+/* Botón / Enlace "Leer más" */
+.leer-mas {
+    color: #1a3a5f;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+    align-self: flex-start;
+}
+
+.leer-mas:hover {
+    color: #63c7eb; /* Brillo celeste al pasar el mouse */
+}
+
+/* Diseño responsivo para celulares */
+@media (max-width: 768px) {
+    .mural-noticias {
+        justify-content: center;
+    }
+    .tarjeta-noticia {
+        max-width: 100%; /* Las tarjetas ocupan todo el ancho en pantallas móviles */
+    }
+}
+
+.leer-mas:hover {
+    color: #63c7eb;
+}
+
+.leer-mas:hover {
+    color: #63c7eb; /* Cambia al celeste al pasar el cursor */
+}
+
+/* Responsivo para móviles */
+@media (max-width: 768px) {
+    .mural-noticias {
+        justify-content: center;
+    }
+    .tarjeta-noticia {
+        max-width: 100%;
+    }
+}
+
+
+/* Ajuste de posición para los botones de navegación internos */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.next {
+    right: 0;
+}
+
+.prev {
+    left: 0;
+}
+/*Pie de pagina*/
+.main-footer{
+	background: #353535;color:white; text-align: center;
+	padding: 20px; margin-top: 20px;
+}
+
+body {
+    /* 1. Imagen de fondo (Reemplaza con el nombre exacto de tu archivo de logo) */
+    background-image: url("logo/logoipfm2026.png"); 
+    
+    /* 2. Evita que la imagen se repita como mosaico */
+    background-repeat: no-repeat;
+    
+    /* 3. Centra el logo perfectamente en la pantalla */
+    background-position: center center;
+    
+    /* 4. Hace que el fondo se quede fijo al hacer scroll (efecto marca de agua) */
+    background-attachment: fixed;
+    
+    /* 5. Controla el tamaño (puedes usar un tamaño fijo como 500px o 'contain') */
+    background-size: 600px auto;
+    
+    /* 6. Opacidad y suavizado usando una capa de color de fondo combinada */
+    background-color: rgba(255, 255, 255, 0.92); 
+    background-blend-mode: overlay;
+}
+/* Contenedor Principal */
+.contenedor-redes {
+  text-align: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.contenedor-redes h3 {
+  color: #555;
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.contenedor-redes p {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Fila de Iconos */
+.iconos-redes {
+  display: flex;
+  justify-content: center;
+  gap: 15px; /* Espacio entre iconos */
+}
+
+/* Estilo Base para cada Icono */
+.icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  border-radius: 12px; /* Esquinas redondeadas suaves */
+  color: white;
+  font-size: 26px;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto al pasar el mouse */
+.icono:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Colores de Marca Oficiales */
+.facebook { background-color: #3b5998; }
+.instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.whatsapp { background-color: #25d366; }
+.twitter { background-color: #1da1f2; }
+.linkedin { background-color: #0077b5; }
+
+/* Menú desplegable */
+
+.nav-list li {
+    position: relative;
+    list-style: none;
+}
+
+.nav-list li a {
+    text-decoration: none;
+    padding: 15px 20px;
+    display: block;
+    color: white;
+}
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #222;
+    min-width: 220px;
+    padding: 0;
+    margin: 0;
+    z-index: 1000;
+}
+
+.submenu li {
+    width: 100%;
+}
+
+.submenu li a {
+    padding: 12px 15px;
+    color: white;
+}
+
+.submenu li a:hover {
+    background: #f0b429;
+    color: black;
+}
+
+.dropdown:hover .submenu {
+    display: block;
+}
+
+/* Contenedor general debajo del menú */
+.barra-noticias-destacadas {
+  width: 100%;
+  background-color: #f8fafc; /* Gris extra claro, muy limpio */
+  border-bottom: 2px solid #e2e8f0;
+  padding: 12px 0;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Alineación y centrado */
+.noticias-contenido {
+  max-width: 1100px; /* Se acopla al ancho de tu sección de abajo */
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap; /* Para que en celulares se acomode solo */
+}
+
+/* Etiqueta llamativa de "Última Noticia" */
+.etiqueta-noticia {
+  background-color: #d32f2f; /* Rojo institucional/noticiero (puedes usar el azul de tu menú si prefieres) */
+  color: #ffffff;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* El texto del titular */
+.titular-noticia {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #1e293b;
+  flex: 1; /* Hace que el texto use el espacio disponible */
+  min-width: 250px;
+}
+
+/* La fecha decorativa dentro del texto */
+.fecha-minima {
+  font-weight: bold;
+  color: #64748b;
+  margin-right: 5px;
+}
+
+/* Enlace directo a la noticia */
+.enlace-noticia {
+  color: #0284c7;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.enlace-noticia:hover {
+  color: #0369a1;
+  text-decoration: underline;
+}
